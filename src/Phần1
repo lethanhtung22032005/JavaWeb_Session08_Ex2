@@ -1,0 +1,21 @@
+Phần 1 – Phân tích lỗi
+ Vì sao vẫn bị 400 Bad Request?
+Nhìn code:
+public String saveEmployee(
+    @Valid @ModelAttribute("employee") EmployeeDto employee,
+    Model model,
+    BindingResult bindingResult)
+Sai ở đây
+BindingResult đặt sai vị trí
+Trong Spring:
+BindingResult PHẢI đứng ngay sau object có @Valid
+Cụ thể chuyện gì xảy ra?
+Spring xử lý theo thứ tự:
+@Valid EmployeeDto fail (ví dụ tuổi = 16 )
+Spring tìm BindingResult ngay sau nó
+Không thấy → ném exception
+MethodArgumentNotValidException trả về 400 Bad Request
+Nên:
+không vào được if (hasErrors())
+không return "employee-form"
+→ HR thấy trang trắng
